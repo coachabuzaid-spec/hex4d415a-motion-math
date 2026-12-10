@@ -29,3 +29,4 @@ Apache-2.0. See LICENSE and NOTICE. No brand endorsement rights.
 ## Commercial roadmap
 
 Local AI Media Engine: planned USD 249 per workstation, perpetual license for a specified major version. The full commercial engine is not released or available for purchase. This module is free.
+## 0.2.0-beta.1: sample_keyframes interpolates scalar values between strictly increasing time anchors, with bounded numeric validation and endpoint clamping. No renderer or audio timing inference.

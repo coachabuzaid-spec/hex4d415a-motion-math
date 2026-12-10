@@ -49,3 +49,19 @@ def caption_lines(text,max_chars=26,max_lines=2):
     if line:lines.append(line)
     if not lines or len(lines)>max_lines:raise ValueError("caption requires another timed segment")
     return lines
+
+
+def sample_keyframes(frames,t,mode="cinematic"):
+    """Interpolate bounded scalar keyframes, clamping outside their range."""
+    if not isinstance(frames,(list,tuple)) or not 2<=len(frames)<=1000:raise ValueError("invalid keyframes")
+    t=_number(t);ease(0,mode)
+    points=[]
+    for p in frames:
+        if not isinstance(p,(list,tuple)) or len(p)!=2:raise ValueError("time and value required")
+        x,y=map(_number,p)
+        if points and x<=points[-1][0]:raise ValueError("strictly increasing times required")
+        points.append((x,y))
+    if t<=points[0][0]:return points[0][1]
+    for (a,x),(b,y) in zip(points,points[1:]):
+        if t<=b:return x+(y-x)*progress(t,a,b,mode)
+    return points[-1][1]
