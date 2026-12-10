@@ -1,0 +1,2 @@
+# Security
+Use bounded input. This is not a sanitizer or security boundary; escape any text for its output context. Report security issues using GitHub private vulnerability reporting if available. Do not post private data in public issues.
